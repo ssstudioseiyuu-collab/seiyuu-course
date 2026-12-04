@@ -1,0 +1,395 @@
+/* ==========================================================
+   朗読・吹替えクラス専用LP v2（2026-12-04）
+   デザイン仕様：ChatGPT最終案／他LPと同系統＋ラベンダーパープル
+   ナレーションLPの骨組みを流用し、色と装飾（本のページの曲線・波紋）を差し替え
+   ========================================================== */
+:root {
+  --ivory: #F7F5F0;       /* ベース背景 */
+  --charcoal: #20252B;    /* 見出し・本文 */
+  --white: #FFFFFF;
+  --lav: #8B79B8;       /* ラベンダーパープル：メインアクセント */
+  --lav-pale: #EEE9F5;  /* ペールラベンダー：セクション背景 */
+  --lav-deep: #75619F;  /* ディープラベンダー：ボタン・強調文字 */
+  --lav-soft: #C9BEDD; /* ソフトラベンダー：罫線・装飾・写真枠 */
+  --lav-white: #F5F2F8;   /* ラベンダーホワイト：カード・補助背景 */
+  --rule: #E4DFEC;        /* 罫線（淡） */
+  --line-green: #06C755;
+  --muted: #5A6068;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--ivory); color: var(--charcoal);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-weight: 400; font-size: 15.5px; line-height: 1.85; letter-spacing: .02em;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+strong { font-weight: 700; color: var(--lav-deep); }
+.nw { white-space: nowrap; }
+.pc-br { display: none; }
+
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 56px 0; position: relative; }
+.section-eyebrow {
+  text-align: center; color: var(--lav); font-weight: 700; font-size: 12px; letter-spacing: .22em;
+}
+.section-title {
+  font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; margin: 6px 0 32px;
+}
+.section-title::after {
+  content: ""; display: block; width: 40px; height: 2px; background: var(--lav); margin: 14px auto 0;
+}
+
+/* 線画アイコン共通 */
+.icon { fill: none; stroke: var(--lav); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 装飾：本のページをめくるような曲線（メイン）と、声の広がりの波紋（補助） */
+.pages { position: absolute; pointer-events: none; }
+.pages path { fill: none; stroke: var(--lav); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .32; }
+.pages path.thin { stroke: var(--lav-soft); stroke-width: 1; opacity: .9; }
+.ripple { position: absolute; pointer-events: none; }
+.ripple circle { fill: none; stroke: var(--lav-soft); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 52px; padding: 12px 26px; border-radius: 8px;
+  font-weight: 700; font-size: 16px; text-decoration: none; letter-spacing: .04em; line-height: 1.4;
+  white-space: nowrap; transition: transform .15s, background-color .15s, color .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--lav-deep); color: var(--white); }
+.btn-primary:hover { background: #634F8C; }
+.btn-outline { background: var(--white); color: var(--lav-deep); border: 1.5px solid var(--lav-deep); }
+.btn-outline:hover { background: var(--lav-pale); }
+.btn-line { background: var(--line-green); color: var(--white); }
+.btn-line:hover { background: #05B04B; }
+.btn .arrow { font-size: 1.1em; }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(247,245,240,.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lav-soft);
+}
+.header-inner { max-width: 1240px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.brand img { width: 40px; height: 40px; border-radius: 6px; }
+.brand-text { font-weight: 700; font-size: 15px; }
+.header-cta { display: none; }
+
+.menu-btn {
+  width: 44px; height: 44px; border: 0; background: transparent; padding: 10px; cursor: pointer;
+  display: grid; align-content: center; gap: 6px; margin-right: -8px;
+}
+.menu-btn span { display: block; height: 2px; background: var(--charcoal); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.header-nav {
+  display: none; position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--ivory); border-bottom: 1px solid var(--lav-soft); padding: 6px 20px 14px;
+}
+.header-nav.is-open { display: grid; }
+.header-nav a { text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 4px; border-bottom: 1px solid var(--rule); }
+.header-nav a:last-child { border-bottom: 0; }
+
+/* ---------- 1. ヒーロー ---------- */
+.hero { background: var(--ivory); position: relative; overflow: hidden; }
+.hero-pages { left: -4%; width: 108%; height: 120px; bottom: 0; }
+.hero-inner {
+  position: relative; max-width: 1240px; margin: 0 auto; padding: 36px 20px 52px;
+  display: grid; gap: 28px; grid-template-areas: "copy" "photos" "meta";
+}
+.hero-copy { grid-area: copy; }
+.hero-photos { grid-area: photos; }
+.hero-meta { grid-area: meta; }
+.hero-eyebrow { color: var(--lav); font-weight: 700; font-size: 12px; letter-spacing: .24em; }
+.hero-class {
+  display: inline-block; margin-top: 10px; font-weight: 700; font-size: 22px; line-height: 1.5;
+  padding-left: 12px; border-left: 3px solid var(--lav);
+}
+.hero-title { margin-top: 16px; font-size: clamp(28px, 8.6vw, 36px); line-height: 1.45; font-weight: 700; letter-spacing: .01em; }
+.hero-line { display: block; width: 96px; height: 2px; background: var(--lav); margin: 18px 0 16px; }
+.hero-sub { font-size: 15.5px; line-height: 1.9; }
+
+/* 写真コラージュ：上にレッスン全景（16:10）、下段に2枚（4:3） */
+.hero-photos {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.hero-photos::before { /* ライトグリーンの写真枠（装飾） */
+  content: ""; position: absolute; right: -10px; bottom: -10px; width: 60%; height: 70%;
+  border: 1.5px solid var(--lav-soft); border-radius: 8px; z-index: 0;
+}
+.hero-photo { position: relative; z-index: 1; overflow: hidden; border-radius: 8px; background: var(--lav-soft); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo.main { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.hero-photo.sub { aspect-ratio: 4 / 3; }
+
+.hero-teacher { font-weight: 700; font-size: 18px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; }
+.hero-chips li {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--lav-soft); border-radius: 999px;
+  padding: 4px 14px 4px 6px; font-weight: 700; font-size: 14px; line-height: 1.5;
+}
+.chip-label {
+  background: var(--lav-pale); color: var(--lav-deep); font-size: 10.5px; letter-spacing: .14em;
+  padding: 2px 10px; border-radius: 999px;
+}
+.hero-cta { display: grid; gap: 12px; }
+.hero-cta .btn { width: 100%; }
+
+/* ---------- 2. クラスの特徴 ---------- */
+.feature { background: var(--white); }
+.feature-cards { display: grid; gap: 20px; }
+.feature-card { background: var(--lav-white); border-radius: 8px; padding: 26px 22px 28px; border-top: 2px solid var(--lav); }
+.feature-head { display: flex; align-items: center; justify-content: space-between; }
+.feature-head .icon { width: 44px; height: 44px; }
+.feature-no { font-weight: 700; font-size: 13px; color: var(--lav); letter-spacing: .18em; }
+.feature-title { font-size: 18px; font-weight: 700; line-height: 1.55; margin: 16px 0 10px; }
+.feature-card p { font-size: 15.5px; }
+
+/* ---------- 3. カリキュラム（PART 01 朗読／PART 02 吹替え） ---------- */
+.curriculum { background: var(--lav-pale); overflow: hidden; }
+.curri-lead { text-align: center; margin: -16px auto 32px; font-weight: 500; }
+.parts { display: grid; gap: 20px; max-width: 1020px; margin: 0 auto; }
+.part { position: relative; background: var(--white); border-radius: 8px; padding: 26px 22px 28px; border-top: 3px solid var(--lav); }
+.part-head { display: flex; align-items: center; gap: 14px; }
+.part-head .icon { width: 40px; height: 40px; flex-shrink: 0; }
+.part-label { color: var(--lav-deep); font-weight: 700; font-size: 12px; letter-spacing: .2em; line-height: 1.5; }
+.part-title { font-size: 22px; font-weight: 700; line-height: 1.4; }
+.part-range { margin-top: 14px; font-weight: 700; color: var(--lav-deep); }
+.part-range .en { font-size: 12px; letter-spacing: .14em; margin-left: 6px; color: var(--lav); }
+.genre { margin-top: 14px; background: var(--lav-white); border-radius: 8px; padding: 12px 14px; }
+.genre-label { font-size: 12.5px; font-weight: 700; color: var(--lav-deep); }
+.genre-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.genre-chips li { background: var(--white); border: 1px solid var(--lav-soft); border-radius: 999px; padding: 1px 12px; font-size: 14px; font-weight: 500; }
+.genre-chips li.etc { border: 0; background: none; padding: 1px 4px; color: var(--muted); }
+.part-text { margin-top: 14px; }
+.lesson-dates { margin-top: 18px; border-top: 1px dashed var(--lav-soft); padding-top: 14px; display: grid; gap: 6px; }
+.lesson-dates li { display: flex; align-items: baseline; gap: 12px; font-size: 15px; }
+.lesson-no { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--lav); min-width: 6.4em; }
+.lesson-dates b { font-weight: 700; }
+
+/* ---------- 4. クラス詳細 ---------- */
+.detail { background: var(--ivory); }
+.detail-table-wrap { max-width: 880px; margin: 0 auto; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--white); }
+.detail-table { width: 100%; border-collapse: collapse; }
+.detail-table th, .detail-table td { display: block; text-align: left; vertical-align: top; }
+.detail-table th {
+  background: var(--lav-pale); color: var(--lav-deep); font-weight: 700; font-size: 15px;
+  padding: 10px 18px; white-space: nowrap;
+}
+.th-sub { font-size: 13px; font-weight: 500; }
+.detail-table td { padding: 14px 18px 18px; font-size: 15.5px; }
+.detail-table td p + p { margin-top: 4px; }
+.fee-note { font-size: 13px; color: var(--muted); line-height: 1.75; margin-top: 8px; }
+.detail-table tr + tr th { border-top: 1px solid var(--rule); }
+.date-list { display: grid; gap: 2px; font-weight: 700; }
+.date-no { color: var(--lav-deep); margin-right: 6px; }
+.td-note { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.75; }
+.detail-visit {
+  max-width: 880px; margin: 20px auto 0; padding: 12px 18px; background: var(--lav-pale); border-radius: 8px;
+  font-weight: 700; color: var(--lav-deep);
+}
+.notes { max-width: 880px; margin: 12px auto 0; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.class-cta { max-width: 760px; margin: 32px auto 0; text-align: center; }
+.class-cta > .btn { width: 100%; max-width: 420px; }
+.cta-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* ---------- 5. 講師紹介 ---------- */
+.teacher { background: var(--white); }
+.teacher .container { max-width: 1024px; }
+.teacher-top { display: grid; gap: 22px; }
+.teacher-photo {
+  width: 100%; max-width: 300px; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: var(--lav-soft);
+  box-shadow: 10px 10px 0 var(--lav-soft);
+}
+.teacher-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.teacher-name { font-size: 26px; font-weight: 700; line-height: 1.4; }
+.teacher-kana { display: block; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .12em; }
+.teacher-sub {
+  font-size: 18px; font-weight: 700; color: var(--charcoal); margin: 24px 0 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.teacher-sub::before { content: ""; width: 18px; height: 2px; background: var(--lav); }
+.works { display: grid; gap: 14px; font-size: 15px; line-height: 1.85; }
+.teacher-other { margin-top: 12px; font-size: 15px; }
+.works dt {
+  display: inline-block; font-weight: 700; font-size: 12.5px; color: var(--lav-deep);
+  background: var(--lav-pale); border: 1px solid var(--lav-soft); padding: 0 10px; border-radius: 4px; margin-bottom: 4px;
+}
+.teacher-message {
+  margin-top: 40px; background: var(--ivory); border-radius: 8px; padding: 6px 22px 30px;
+  border-left: 3px solid var(--lav);
+}
+.teacher-message .teacher-sub { margin-bottom: 14px; }
+.teacher-message p { line-height: 2; }
+.teacher-message p + p { margin-top: 14px; }
+
+/* ---------- 6. 見学・体験 ---------- */
+.visit { background: var(--lav-pale); overflow: hidden; }
+.visit-ripple { width: 360px; height: 360px; right: -120px; top: -110px; opacity: .9; }
+.visit-ripple.left { right: auto; left: -150px; top: auto; bottom: -170px; }
+.visit-inner { position: relative; max-width: 760px; text-align: center; }
+.visit-lead { font-weight: 700; font-size: 17px; line-height: 1.75; }
+.visit-lead a { color: var(--lav-deep); }
+.visit-text { margin-top: 8px; }
+.visit-btns { display: grid; gap: 12px; margin: 26px auto 0; max-width: 560px; }
+.visit-btns .btn { width: 100%; }
+
+/* ---------- 7. お申込みの流れ ---------- */
+.flow { background: var(--ivory); }
+.flow-steps { position: relative; display: grid; gap: 22px; max-width: 960px; margin: 0 auto; }
+.flow-steps::before {
+  content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 1.5px; background: var(--lav);
+}
+.flow-steps li { position: relative; padding-left: 64px; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+.flow-no {
+  position: absolute; left: 0; top: 0;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--lav); color: var(--white);
+  display: grid; place-items: center; font-weight: 700; font-size: 18px; box-shadow: 0 0 0 5px var(--ivory);
+}
+.flow-title { font-weight: 700; font-size: 17px; line-height: 1.5; padding-top: 8px; }
+.flow-text { font-size: 13.5px; color: var(--muted); }
+
+/* ---------- 8. アクセス ---------- */
+.access { background: var(--white); }
+.access-grid { display: grid; gap: 20px; max-width: 1024px; margin: 0 auto; }
+.access-map { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--lav-pale); border: 1px solid var(--rule); }
+.access-map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.access-box { font-style: normal; background: var(--ivory); border-radius: 8px; padding: 24px; border-top: 2px solid var(--lav); }
+.access-box p + p { margin-top: 8px; }
+.access-en { color: var(--lav); font-weight: 700; font-size: 12px; letter-spacing: .22em; }
+.access-name { font-weight: 700; font-size: 18px; }
+.access-box a { color: var(--lav-deep); font-weight: 700; }
+.access-note { font-size: 13px; color: var(--muted); }
+
+/* ---------- フッター（淡いラベンダー・暗くしない） ---------- */
+.site-footer { background: var(--lav-pale); color: var(--charcoal); border-top: 1px solid var(--lav-soft); padding: 40px 0 108px; }
+.footer-inner { display: grid; gap: 16px; }
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-brand img { width: 48px; height: 48px; border-radius: 6px; }
+.footer-name { font-weight: 700; font-size: 16px; }
+.footer-links { display: grid; gap: 8px; }
+.footer-links a { color: var(--lav-deep); font-weight: 700; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.copyright { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* ---------- スマホ固定ボタン ---------- */
+.fixed-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.97); border-top: 1px solid var(--lav-soft);
+}
+.fixed-bar a {
+  display: grid; place-items: center; min-height: 50px; border-radius: 8px;
+  font-weight: 700; text-decoration: none; font-size: 15px; letter-spacing: .04em;
+}
+.fixed-visit { background: var(--white); color: var(--lav-deep); border: 1.5px solid var(--lav-deep); }
+.fixed-apply { background: var(--lav-deep); color: var(--white); }
+
+/* ==========================================================
+   タブレット以上
+   ========================================================== */
+@media (min-width: 640px) {
+  body { font-size: 16px; }
+  .hero-cta { grid-template-columns: 1fr 1fr; }
+  .teacher-top { grid-template-columns: 240px 1fr; gap: 36px; align-items: start; }
+  .teacher-main .teacher-sub:first-of-type { margin-top: 14px; }
+  .detail-table th, .detail-table td { display: table-cell; }
+  .detail-table th { width: 9.5em; padding: 18px 22px; white-space: normal; }
+  .detail-table td { padding: 18px 24px; }
+  .detail-table tr + tr th, .detail-table tr + tr td { border-top: 1px solid var(--rule); }
+  .th-sub { display: block; }
+  .visit-btns { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 768px) {
+  .keyvisual { margin-bottom: 72px; }
+  .feature-cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature-card { padding: 30px 26px 32px; }
+
+  .parts { grid-template-columns: 4fr 3fr; gap: 24px; align-items: stretch; }
+  .part { padding: 30px 30px 32px; }
+
+  .flow-steps { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .flow-steps::before { left: 12.5%; right: 12.5%; top: 24px; bottom: auto; width: auto; height: 1.5px; }
+  .flow-steps li { padding: 66px 0 0; text-align: center; justify-content: flex-start; }
+  .flow-no { left: 50%; transform: translateX(-50%); width: 48px; height: 48px; font-size: 19px; }
+  .flow-title { padding-top: 0; }
+
+  .access-grid { grid-template-columns: 1.2fr 1fr; align-items: stretch; gap: 32px; }
+  .access-map { aspect-ratio: auto; min-height: 300px; }
+  .access-box { display: flex; flex-direction: column; justify-content: center; padding: 32px; }
+}
+
+/* ==========================================================
+   PC
+   ========================================================== */
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 80px; }
+  .fixed-bar { display: none; }
+  .site-footer { padding-bottom: 40px; }
+  .pc-br { display: inline; }
+
+  .header-inner { padding: 12px 40px; gap: 28px; }
+  .brand img { width: 44px; height: 44px; }
+  .menu-btn { display: none; }
+  .header-nav, .header-nav.is-open {
+    display: flex; position: static; gap: 22px; padding: 0; border: 0; background: none;
+  }
+  .header-nav a { font-size: 14px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .header-nav a:last-child { border-bottom: 2px solid transparent; }
+  .header-nav a:hover { border-color: var(--lav); }
+  .header-cta {
+    display: inline-block; background: var(--lav-deep); color: var(--white); text-decoration: none; font-weight: 700;
+    font-size: 14px; padding: 10px 18px; border-radius: 8px; letter-spacing: .04em;
+  }
+
+  .section { padding: 88px 0; }
+  .section-title { font-size: 31px; margin-bottom: 48px; }
+  .section-eyebrow { font-size: 13px; }
+  .container { padding: 0 40px; }
+
+  /* 左コピー・右コラージュ */
+  .hero-pages { height: 220px; bottom: 0; }
+  .hero-inner {
+    grid-template-columns: 50fr 50fr; grid-template-areas: "copy photos" "meta photos";
+    grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 28px;
+    padding: 72px 40px 96px; align-items: start;
+  }
+  .hero-copy { align-self: end; }
+  .hero-eyebrow { font-size: 13px; }
+  .hero-class { font-size: 27px; margin-top: 14px; }
+  .hero-title { font-size: clamp(42px, 4vw, 50px); margin-top: 20px; }
+  .hero-line { width: 120px; margin: 24px 0 20px; }
+  .hero-sub { font-size: 17px; }
+  .hero-photos { align-self: center; gap: 12px; max-width: 560px; justify-self: end; width: 100%; }
+  .hero-photos::before { right: -18px; bottom: -18px; }
+  .hero-teacher { font-size: 19px; }
+  .hero-chips li { font-size: 15px; }
+  .hero-cta { grid-template-columns: auto auto; justify-content: start; }
+  .hero-cta .btn { width: auto; min-width: 220px; }
+
+  .feature-title { font-size: 21px; }
+  .part-title { font-size: 26px; }
+  .curri-lead { margin-top: -28px; margin-bottom: 44px; }
+  .teacher-sub { font-size: 21px; }
+
+  .teacher-top { grid-template-columns: 300px 1fr; gap: 56px; }
+  .teacher-name { font-size: 30px; }
+  .teacher-message { padding: 10px 48px 40px; }
+
+  .visit-lead { font-size: 19px; }
+  .visit-ripple { width: 480px; height: 480px; right: -80px; top: -160px; }
+
+  .footer-inner { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .footer-brand, .copyright { grid-column: 1 / -1; }
+}
