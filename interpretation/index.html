@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>演技解釈クラス｜S&amp;S声優コース</title>
+<meta name="description" content="『普通』とは『ナチュラル』とは何か？ 普通の概念から変えていく。そこからあなたらしさが見えてくる！ 声優・奈良徹による演技解釈クラス、2027年2月開講。S&S Entertainment Studio 声優コース（渋谷駅徒歩6分）。">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2WZJBVCGQS"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2WZJBVCGQS');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--base:#F7F5F0;
+--ink:#20252B;
+--accent:#4268A6;
+--accent-bg:#EDF2FA;
+--button:#365A94;
+--line:#B9CAE2;
+--white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+font-family:"Noto Sans JP",sans-serif;
+background:var(--base);
+color:var(--ink);
+font-size:16px;
+line-height:1.85;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+section{padding:80px 0;}
+.en-label{
+font-size:12px;letter-spacing:.15em;font-weight:700;
+color:var(--accent);text-transform:uppercase;
+}
+h2.section-title{
+font-size:30px;font-weight:700;line-height:1.45;margin-top:8px;
+}
+.section-head{margin-bottom:32px;}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+min-height:54px;padding:12px 32px;border-radius:8px;
+font-size:16px;font-weight:700;text-decoration:none;
+transition:opacity.2s;
+}
+.btn:hover{opacity:.85;}
+.btn-primary{background:var(--button);color:#fff;}
+.btn-outline{background:#fff;color:var(--button);border:2px solid var(--button);}
+.note{font-size:13px;line-height:1.7;}
+
+/* ヘッダー */
+header{
+background:var(--base);
+border-bottom:1px solid var(--line);
+}
+.header-inner{
+max-width:1120px;margin:0 auto;padding:16px 40px;
+display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.header-logo{font-weight:700;font-size:17px;line-height:1.4;}
+.header-logo small{display:block;font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.12em;}
+.header-cta{
+background:var(--button);color:#fff;text-decoration:none;font-weight:700;
+font-size:14px;padding:10px 22px;border-radius:8px;white-space:nowrap;
+}
+
+/* ヒーロー */
+.hero{padding:72px 0 64px;}
+.hero-grid{
+display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+}
+.hero.class-label{
+display:inline-block;background:var(--accent-bg);color:var(--button);
+font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;margin-bottom:20px;
+}
+.hero h1{font-size:44px;font-weight:700;line-height:1.35;margin-bottom:16px;}
+.hero.catch{font-size:31px;font-weight:700;line-height:1.5;margin-bottom:20px;}
+.hero.catch.u{
+background:linear-gradient(transparent 72%, var(--line) 72%);
+}
+.hero.lead{margin-bottom:24px;}
+.hero.meta{
+background:#fff;border:1px solid var(--line);border-radius:12px;
+padding:18px 22px;margin-bottom:28px;font-size:15px;line-height:1.8;
+}
+.hero.meta strong{color:var(--button);}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-photos{
+display:grid;grid-template-columns:1.55fr 1fr;gap:14px;
+}
+.hero-photos figure{border-radius:8px;overflow:hidden;}
+.hero-photos img{width:100%;height:100%;object-fit:cover;}
+.hero-photos.main{grid-column:1 / -1;aspect-ratio:4 / 3;}
+.hero-photos.sub{aspect-ratio:4 / 3;}
+.hero-photos.portrait{aspect-ratio:3 / 4;}
+
+/* ワークショップ実績 */
+.ws-report{padding:0 0 72px;}
+.ws-card{
+background:#fff;border:1px solid var(--line);border-radius:12px;
+padding:28px 36px;display:flex;gap:28px;align-items:center;
+}
+.ws-card.ws-head{flex-shrink:0;}
+.ws-card h3{font-size:24px;font-weight:700;line-height:1.45;margin-top:6px;}
+.ws-card p{font-size:15px;}
+
+/* 特徴 */
+.features{background:#fff;}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.feature-card{
+background:var(--accent-bg);border-radius:12px;padding:28px;
+}
+.feature-card.num{
+font-size:40px;font-weight:700;color:var(--accent);line-height:1.1;
+}
+.feature-card h3{font-size:20px;font-weight:700;line-height:1.5;margin:12px 0 10px;}
+.feature-card p{font-size:15px;}
+
+/* おすすめ */
+.recommended{background:var(--accent-bg);}
+.rec-list{
+list-style:none;background:#fff;border-radius:12px;padding:12px 36px;
+max-width:860px;
+}
+.rec-list li{
+padding:16px 0 16px 34px;position:relative;
+border-bottom:1px solid var(--accent-bg);
+}
+.rec-list li:last-child{border-bottom:none;}
+.rec-list li::before{
+content:"";position:absolute;left:4px;top:26px;
+width:14px;height:14px;border-radius:50%;
+border:3px solid var(--accent);
+}
+
+/* カリキュラム */
+.curriculum-list{display:flex;flex-direction:column;gap:20px;}
+.curriculum-card{
+background:#fff;border:1px solid var(--line);border-radius:12px;
+padding:28px 32px;display:flex;gap:28px;align-items:flex-start;
+}
+.curriculum-card.num{
+font-size:40px;font-weight:700;color:var(--accent);line-height:1.1;flex-shrink:0;
+}
+.curriculum-card h3{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:8px;}
+.curriculum-card p{font-size:15px;}
+
+/* クラス詳細 */
+.details{background:#fff;}
+.details-table{
+width:100%;max-width:900px;margin:0 auto;border-collapse:collapse;
+background:#fff;
+}
+.details-table th,.details-table td{
+padding:18px 24px;text-align:left;vertical-align:top;
+border-bottom:1px solid var(--accent-bg);font-size:15px;line-height:1.8;
+}
+.details-table th{
+width:220px;background:var(--accent-bg);font-weight:700;white-space:nowrap;
+}
+.details.note{max-width:900px;margin:16px auto 0;}
+
+/* 講師紹介 */
+.instructor-grid{display:flex;gap:40px;align-items:flex-start;}
+.instructor-photo{width:260px;flex-shrink:0;border-radius:8px;overflow:hidden;}
+.instructor-photo img{width:100%;aspect-ratio:3 / 4;object-fit:cover;}
+.instructor-body{flex:1;min-width:0;}
+.instructor-name{font-size:32px;font-weight:700;line-height:1.4;}
+.instructor-name.en{
+display:block;font-size:12px;letter-spacing:.15em;color:var(--accent);
+font-weight:700;margin-bottom:6px;
+}
+.instructor-affil{font-weight:700;color:var(--button);margin-bottom:16px;}
+.works{margin-top:24px;}
+.works h4{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--button);}
+.works p{font-size:14px;line-height:1.9;margin-bottom:14px;}
+.message{
+margin-top:40px;background:#fff;border:1px solid var(--line);
+border-radius:12px;padding:36px;position:relative;
+}
+.message::before{
+content:"\201C";position:absolute;top:6px;left:22px;
+font-size:72px;line-height:1;color:var(--accent-bg);font-weight:700;
+}
+.message h4{
+font-size:17px;font-weight:700;color:var(--button);margin-bottom:14px;position:relative;
+}
+.message p{position:relative;margin-bottom:14px;}
+.message p:last-child{margin-bottom:0;}
+
+/* 見学・体験 */
+.trial{background:var(--accent-bg);}
+.trial-grid{
+display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+}
+.trial figure{border-radius:8px;overflow:hidden;}
+.trial figure img{width:100%;aspect-ratio:4 / 3;object-fit:cover;}
+.trial p{margin-bottom:24px;}
+.trial-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+
+/* 流れ */
+.flow{background:#fff;}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.flow-step{text-align:center;padding:8px;}
+.flow-step.circle{
+width:56px;height:56px;border-radius:50%;background:var(--accent);
+color:#fff;font-weight:700;font-size:20px;
+display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+}
+.flow-step h3{font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.5;}
+.flow-step p{font-size:14px;text-align:left;}
+
+/* アクセス／フッター */
+.access{background:var(--accent-bg);}
+.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.access-info p{margin-bottom:12px;}
+.access-info.studio{font-size:19px;font-weight:700;}
+.access-map{border-radius:12px;overflow:hidden;min-height:300px;}
+.access-map iframe{width:100%;height:100%;min-height:300px;border:0;display:block;}
+footer{
+background:var(--base);border-top:1px solid var(--line);
+padding:36px 0 48px;font-size:13px;
+}
+footer.wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+footer a{color:var(--button);}
+
+/* スマホ固定CTA */
+.fixed-cta{
+display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;
+background:#fff;border-top:1px solid var(--line);
+padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+transform:translateY(110%);transition:transform.3s;
+}
+.fixed-cta.show{transform:translateY(0);}
+.fixed-cta a{
+display:flex;align-items:center;justify-content:center;height:50px;
+background:var(--button);color:#fff;font-weight:700;font-size:15px;
+border-radius:8px;text-decoration:none;
+}
+
+@media (max-width:860px){
+body{font-size:15px;}
+.wrap{padding:0 20px;}
+section{padding:48px 0;}
+.header-inner{padding:14px 20px;}
+h2.section-title{font-size:24px;}
+.section-head{margin-bottom:24px;}
+.en-label{font-size:11px;}
+.hero{padding:44px 0 40px;}
+.hero-grid{grid-template-columns:1fr;gap:32px;}
+.hero h1{font-size:30px;}
+.hero.catch{font-size:23px;}
+.hero-ctas.btn{flex:1;}
+.ws-report{padding-bottom:48px;}
+.ws-card{flex-direction:column;align-items:flex-start;gap:12px;padding:24px 22px;}
+.ws-card h3{font-size:20px;}
+.feature-grid{grid-template-columns:1fr;gap:16px;}
+.feature-card{padding:22px;}
+.feature-card.num{font-size:32px;}
+.feature-card h3{font-size:18px;}
+.rec-list{padding:6px 22px;}
+.curriculum-card{padding:22px;gap:18px;}
+.curriculum-card.num{font-size:32px;}
+.curriculum-card h3{font-size:18px;}
+.details-table th{width:118px;padding:14px 14px;white-space:normal;}
+.details-table td{padding:14px;}
+.instructor-grid{flex-direction:column;gap:24px;}
+.instructor-photo{width:220px;}
+.instructor-name{font-size:26px;}
+.message{padding:26px 22px;}
+.trial-grid{grid-template-columns:1fr;gap:28px;}
+.trial-ctas.btn{flex:1;}
+.flow-grid{grid-template-columns:1fr;gap:20px;}
+.flow-step{text-align:left;display:flex;gap:16px;align-items:flex-start;}
+.flow-step.circle{margin:0;flex-shrink:0;width:48px;height:48px;font-size:18px;}
+.access-grid{grid-template-columns:1fr;gap:28px;}
+.fixed-cta{display:block;}
+body{padding-bottom:76px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+<div class="header-logo">
+<small>S&amp;S ENTERTAINMENT STUDIO</small>
+S&amp;S声優コース
+</div>
+<a class="header-cta" href="https://forms.gle/kzy8RYLxRgutDLsQ7" target="_blank" rel="noopener">見学・体験のお申し込み</a>
+</div>
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<span class="class-label">2027年2月開講・新規受講生募集</span>
+<h1>演技解釈クラス</h1>
+<p class="catch">『普通』とは『ナチュラル』とは何か？<br>
+<span class="u">普通の概念から変えていく。</span><br>
+そこからあなたらしさが見えてくる！</p>
+<p class="lead">「もっと自然に」「普通にしゃべって」「ナチュラルに演じて」。レッスンやオーディションの現場で、このような言葉を耳にしたことはありませんか。では、「自然な芝居」「ナチュラルな表現」とは、いったい何なのでしょうか。</p>
+<div class="meta">
+講師：<strong>奈良 徹</strong>（ケンユウオフィス）<br>
+2027年2月〜4月／全6回　木曜 19:00〜21:00<br>
+定員12名（先着順）・見学・体験できます
+</div>
+<div class="hero-ctas" id="hero-ctas">
+<a class="btn btn-primary" href="https://forms.gle/kzy8RYLxRgutDLsQ7" target="_blank" rel="noopener">見学・体験のお申し込み</a>
+<a class="btn btn-outline" href="https://lin.ee/HNgHrs9" target="_blank" rel="noopener">公式LINEで相談</a>
+</div>
+</div>
+<div class="hero-photos">
+<figure class="main"><img src="images/lesson_wide.jpg" alt="奈良徹さんのワークショップの様子"></figure>
+<figure class="sub"><img src="images/lesson_instructor1.jpg" alt="受講生に語りかける奈良徹さん"></figure>
+<figure class="portrait"><img src="images/instructor_nara-toru.jpg" alt="講師 奈良徹さん"></figure>
+</div>
+</div>
+</section>
+
+<!-- ワークショップ実績 -->
+<div class="ws-report">
+<div class="wrap">
+<div class="ws-card">
+<div class="ws-head">
+<p class="en-label">Workshop Report</p>
+<h3>告知からほぼ1日で満席に！</h3>
+</div>
+<p>開講に先駆けて開催された奈良徹さんの1dayワークショップは、告知からほぼ1日で満席となりました。今、この部分に悩んでいる新人声優さんや声優志望の方が多いように思います。声優としての表現を、もう一歩深めたい方へ。ぜひこの機会にご参加ください。</p>
+</div>
+</div>
+</div>
+
+<!-- クラスの特徴 -->
+<section class="features">
+<div class="wrap">
+<div class="section-head">
+<p class="en-label">Features</p>
+<h2 class="section-title">クラスの特徴</h2>
+</div>
+<div class="feature-grid">
+<div class="feature-card">
+<p class="num">01</p>
+<h3>「普通」を考える</h3>
+<p>自分にとっての「普通」と、演じる役柄にとっての「普通」は、必ずしも同じではありません。作品の世界観や、役が置かれた状況が変われば、同じ台詞に求められる「普通」も変わります。</p>
+</div>
+<div class="feature-card">
+<p class="num">02</p>
+<h3>台本を読み解く</h3>
+<p>アニメ・外画など幅広い作品で活躍中の奈良徹さんから、台本の読み解き方や、役・作品に応じた表現の考え方を学びます。台詞の実践も交えながら、表現のあり方について考えていきます。</p>
+</div>
+<div class="feature-card">
+<p class="num">03</p>
+<h3>現場での心得を学ぶ</h3>
+<p>新人声優の現場での心得など、奈良さんご自身のご経験からの講義もあります。自然な演技と強い個性、その両方を求められる現場で必要な視点を身につけます。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- こんな方におすすめ -->
+<section class="recommended">
+<div class="wrap">
+<div class="section-head">
+<p class="en-label">Recommended For</p>
+<h2 class="section-title">こんな方におすすめ</h2>
+</div>
+<ul class="rec-list">
+<li>「もっと自然に」と言われても、どう表現したらいいのか悩む方</li>
+<li>台本の読み解き方を深めたい方</li>
+<li>自分の感覚と役の感覚の違いを考えたい方</li>
+<li>作品やキャラクターに応じた表現を身につけたい方</li>
+<li>新人声優として、現場で求められることを学びたい方</li>
+</ul>
+</div>
+</section>
+
+<!-- カリキュラム -->
+<section class="curriculum">
+<div class="wrap">
+<div class="section-head">
+<p class="en-label">Curriculum</p>
+<h2 class="section-title">カリキュラム</h2>
+</div>
+<div class="curriculum-list">
+<div class="curriculum-card">
+<p class="num">01</p>
+<div>
+<h3>台詞を使用した掛け合いとフィードバック</h3>
+<p>台詞を使った掛け合いの実践を行い、奈良さんからフィードバックを受けます。自分にとっての「普通」と役にとっての「普通」の違いを、実際の芝居の中で確かめていきます。</p>
+</div>
+</div>
+<div class="curriculum-card">
+<p class="num">02</p>
+<div>
+<h3>作品別・キャラクター別の実践</h3>
+<p>作品やキャラクターごとに、求められる「普通」の捉え方は変わります。作品の空気感や役の状況に応じた表現を考え、実践します。</p>
+</div>
+</div>
+<div class="curriculum-card">
+<p class="num">03</p>
+<div>
+<h3>奈良徹さんの経験から学ぶ講義</h3>
+<p>奈良さんご自身のご経験からの講義です。新人声優の現場での心得など、現場で求められることを学びます。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- クラス詳細 -->
+<section class="details">
+<div class="wrap">
+<div class="section-head">
+<p class="en-label">Class Details</p>
+<h2 class="section-title">クラス詳細</h2>
+</div>
+<table class="details-table">
+<tr><th>講師</th><td>奈良 徹（ケンユウオフィス）</td></tr>
+<tr><th>開講期間・回数</th><td>2027年2月〜4月／全6回</td></tr>
+<tr><th>レッスン時間</th><td>木曜 19:00〜21:00</td></tr>
+<tr><th>レッスン日程</th><td>①2月4日（木）　②2月18日（木）<br>※各月のレッスンは、前々月上旬に確定・お知らせしております。</td></tr>
+<tr><th>レッスン料</th><td>31,350円（税込）<br>分割払いも可能です（10,450円×3回）</td></tr>
+<tr><th>設備費</th><td>5,000円（税込）</td></tr>
+<tr><th>定員</th><td>12名（定員に達し次第締切・先着順）</td></tr>
+<tr><th>受講条件</th><td>声優養成所や専門学校等の養成機関でのレッスン経験が1年以上の方<br>※上記の条件外でも、熱意のある方はお気軽にご相談ください。</td></tr>
+<tr><th>見学・体験</th><td>できます。お申し込みフォームからお申し込みください。</td></tr>
+</table>
+<p class="note">※クール途中から受講される場合は費用が変わりますので、詳細はお問い合わせください。<br>
+※他クラス・他コースと併用受講される方は、設備費については別扱いとなりますのでご相談ください。</p>
+</div>
+</section>
+
+<!-- 講師紹介 -->
+<section class="instructor">
+<div class="wrap">
+<div class="section-head">
+<p class="en-label">Instructor</p>
+<h2 class="section-title">講師紹介</h2>
+</div>
+<div class="instructor-grid">
+<figure class="instructor-photo"><img src="images/instructor_nara-toru.jpg" alt="講師 奈良徹さん"></figure>
+<div class="instructor-body">
+<p class="instructor-name"><span class="en">Toru Nara</span>奈良 徹</p>
+<p class="instructor-affil">ケンユウオフィス</p>
+<p>埼玉県出身。大学卒業後、会社員として働きながら養成所に通う。2002年、ケンユウオフィスからデビュー。</p>
+<div class="works">
+<h4>主な出演作品</h4>
+<p>『劇場版 THE FIRST SLAM DUNK』深津一成、『ドラゴンクエスト ダイの大冒険』フレイザード、『ちはやふる』肉まんくん（西田優征）、『MIX』西村拓味、『僕のヒーローアカデミア』砂藤力道／スナイプ、『ジョジョの奇妙な冒険 ストーンオーシャン』サンダー・マックイイーン、『ジョジョの奇妙な冒険 スターダストクルセイダース』ヌケサク、『ダンジョン飯』クロ、『ゾンビランドサガ』大古場新太、『つくもがみ貸します』野鉄、『ヨルムンガンド』スケアクロウ、『妖怪ウォッチ』クマ（熊島五郎太）／ムリカベ／一旦ゴメン／他、『イナズマイレブン』宍戸佐吉、『イナズマイレブンGO』天城大地、『スイートプリキュア♪』ファルセット、『聖闘士星矢 黄金魂 -soul of gold-』シグムンド、『進撃の巨人』コスロ／クラース、『ポケットモンスター ダイヤモンド＆パール』オーバ、『NARUTO -ナルト-』自来也（少年時代）、『BORUTO-ボルト- -NARUTO NEXT GENERATIONS-』尾道八朔、『鋼の錬金術師 FULLMETAL ALCHEMIST』ニール、『攻殻機動隊 S.A.C Solid State Society』ソガ　他多数</p>
+<p>担当俳優：ザック・ガリフィアナキス『ハングオーバー!!シリーズ』他、ジョナ・ヒル『ウォー・ドッグス』他、ケヴィン・ハート『ケヴィン・ハートのアフリカ系アメリカ人の歴史』他／『新ビバリーヒルズ青春白書』ディクソン、『スター・トレック ディスカバリー』ドクター・ヒュー・カルバー、『ビクトリアス』アンドレ・ハリス、『シャンタラム』リン、『アイアンハート』スラッグ、『ヴァンパイア・ダイアリーズ』マット・ドノバン、『オール・アイズ・オン・ミー』2PAC、『マッドバウンド 哀しき友情』ロンゼル、『マッドマックス 怒りのデス・ロード』スリット、『キャッツ』ソクラテス、『素晴らしきかな、人生』ラフィ、『グッド・ライ ～いちばん優しい嘘～』マメール、『シティ・オブ・メン』アセロラ、『エルム街の悪夢』クエンティン、『バイオハザードIV アフターライフ』、『8 Mile』ソー・ジョージ、『サラブレット』ティム、『ミッドウェイ』ブルーノ、『16ブロック』オルティズ、『NEXT』キャバノー、『アンストッパブル』デューイ、『ストンプ！』ビショップ、『GRIDIRON GANG』ジュニア、『ツォツィ』アープ、『ドラムライン』アーネスト、『ラッキーガイ』福、『ハッスルキング』歓、『テキサス獣医 奮戦記』ブルー、『フラッシュフォワード』サイモン、『スターゲイト アトランティス』エイデン・フォード、『HEROES REBORN』マイカ、『THE BRINK 史上最低の作戦』グレン、『TRUE DETECTIVE 二人の刑事』ギルバウ、『デクスター』アントン、『GRiD』カズ、『スタートレック エンタープライズ』ナーグ　他多数</p>
+<p>『ブルーイ』バンディット（パパ）、『学園NINJAランディ』ハワード、『クラスメイトはモンキー』ジェイク、『SING』ノーマン、『モンスター・イン・パリ 響け！僕らの歌声』エミール、『スターシップ・トゥルーパーズ レッドプラネット』ダッチ、『ヴィクター＆バレンティノ』ミゲリト　他多数</p>
+<p>『スーパーストリートファイターIV』サンダー・ホーク、『地球防衛軍』軍曹、『ファイナルファンタジー ブレイブエクスヴィアス 幻影戦争』ベイロ、『グランブルーファンタジー』ヴァンツァ、『刀剣乱舞無双』徳川秀忠／服部半蔵、『遥かなる時空の中で5』西郷隆盛、『機動戦士ガンダム U.C.ENGAGE』レフィ、『PROJECT X ZONE 2:BRAVE NEW WORLD』毒馬頭／追跡者〈ネメシス-T型〉、『無限のフロンティア スーパーロボット大戦OGサーガ』毒馬頭、『絶体絶命都市2』佐伯聡／辺見泰造、『アラビアンズ・ロスト』アルメダ＝レティーフ／ヨシュア＝シンク　他多数</p>
+<p>その他、ナレーション、ボイスオーバー、ラジオ、ドラマCD、ボイスドラマ等多数</p>
+</div>
+</div>
+</div>
+<div class="message">
+<h4>講師よりメッセージ</h4>
+<p>近年、吹き替え・アニメ問わず、自然な演技・ナチュラルな台詞をもとめられるケースがとても増えたと感じています。</p>
+<p>それと同時に、個性を、場合によっては強い個性をもとめられるケースもあります。</p>
+<p>それら様々な要求にこたえるために、まず必要となってくるのが、自分にとって、役にとっての『普通』が何かを考えることだと常々思っています。</p>
+<p>状況によって、役によって、作品の空気感等によって変わってくる『普通』の捉え方について考える時間になればと思っています。</p>
+</div>
+</div>
+</section>
+
+<!-- 見学・体験 -->
+<section class="trial">
+<div class="wrap trial-grid">
+<figure><img src="images/lesson_instructor2.jpg" alt="ワークショップで指導する奈良徹さん"></figure>
+<div>
+<div class="section-head">
+<p class="en-label">Trial Lesson</p>
+<h2 class="section-title">見学・体験のご案内</h2>
+</div>
+<p>実際のレッスンを通して、クラスの雰囲気や奈良さんの指導内容を確認していただけます。受講を迷っている方も、まずは見学・体験からお気軽にどうぞ。</p>
+<div class="trial-ctas">
+<a class="btn btn-primary" href="https://forms.gle/kzy8RYLxRgutDLsQ7" target="_blank" rel="noopener">見学・体験のお申し込み</a>
+<a class="btn btn-outline" href="https://lin.ee/HNgHrs9" target="_blank" rel="noopener">公式LINEで相談</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- お申し込みの流れ -->
+<section class="flow">
+<div class="wrap">
+<div class="section-head">
+<p class="en-label">Application Flow</p>
+<h2 class="section-title">お申し込みの流れ</h2>
+</div>
+<div class="flow-grid">
+<div class="flow-step">
+<div class="circle">1</div>
+<div>
+<h3>フォーム申込</h3>
+<p>お申し込みフォームから、見学・体験または受講希望をお送りください。</p>
+</div>
+</div>
+<div class="flow-step">
+<div class="circle">2</div>
+<div>
+<h3>スタッフ連絡</h3>
+<p>担当スタッフから、日程調整などのご連絡をいたします。</p>
+</div>
+</div>
+<div class="flow-step">
+<div class="circle">3</div>
+<div>
+<h3>面談</h3>
+<p>面談で、現在の状況や目標をお聞かせください。クラスとの相性も一緒に確認します。</p>
+</div>
+</div>
+<div class="flow-step">
+<div class="circle">4</div>
+<div>
+<h3>受講開始</h3>
+<p>手続きが済みましたら、レッスンスタートです。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- アクセス -->
+<section class="access">
+<div class="wrap">
+<div class="section-head">
+<p class="en-label">Access</p>
+<h2 class="section-title">アクセス</h2>
+</div>
+<div class="access-grid">
+<div class="access-info">
+<p class="studio">S&amp;S Entertainment Studio</p>
+<p>〒150-0011<br>東京都渋谷区東1-26-30 宝ビル2階</p>
+<p>渋谷駅から徒歩6分</p>
+<p>TEL：03-3486-6502（11:00〜20:00）</p>
+</div>
+<div class="access-map">
+<iframe src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%9D%B1%EF%BC%91%EF%BC%8D%EF%BC%92%EF%BC%96%EF%BC%8D%EF%BC%93%EF%BC%90&output=embed" loading="lazy" title="S&S Entertainment Studio 地図"></iframe>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p>S&amp;S Entertainment Studio 声優コース</p>
+<p>
+<a href="../" >声優コース総合ページ</a>　｜　
+<a href="https://www.ss-musicschool.com/" target="_blank" rel="noopener">スタジオ公式ホームページ</a>　｜　
+<a href="https://lin.ee/HNgHrs9" target="_blank" rel="noopener">公式LINE</a>
+</p>
+</div>
+</footer>
+
+<div class="fixed-cta" id="fixed-cta">
+<a href="https://forms.gle/kzy8RYLxRgutDLsQ7" target="_blank" rel="noopener">見学・体験のお申し込み</a>
+</div>
+
+<script>
+(function(){
+var cta = document.getElementById('fixed-cta');
+var hero = document.getElementById('hero-ctas');
+if(!cta ||!hero) return;
+function onScroll(){
+var rect = hero.getBoundingClientRect();
+if(rect.bottom < 0){ cta.classList.add('show');}
+else { cta.classList.remove('show');}
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+})();
+</script>
+
+</body>
+</html>
