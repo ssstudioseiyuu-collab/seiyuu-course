@@ -407,3 +407,10 @@ strong { font-weight: 700; }
   .footer-inner { grid-template-columns: 1fr 1fr; column-gap: 48px; }
   .footer-brand, .copyright { grid-column: 1 / -1; }
 }
+
+/* 2026-12-17 日程追加：見学・体験の目印と料金の注記 */
+.visit-badge {
+  display: inline-block; margin-left: 8px; padding: 0 10px; border-radius: 4px;
+  background: #D9453A; color: var(--white); font-size: 13px; font-weight: 700; line-height: 1.8; vertical-align: 1px;
+}
+.visit-fee { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
