@@ -179,7 +179,9 @@ strong { font-weight: 700; }
 .class-card-body > div { padding: 14px 0; border-bottom: 1px solid var(--table-rule); }
 .class-card-body > div:last-child { border-bottom: 0; }
 .class-card-body dt, .common-list dt { font-size: 13.5px; font-weight: 700; color: var(--orange-ink); letter-spacing: .06em; margin-bottom: 4px; }
-.time { display: block; margin-top: 4px; font-weight: 700; }
+.date-list { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.5em; row-gap: 2px; } /* 2回分ずつ改行 */
+.date-list li { white-space: nowrap; }
+.time { display: block; margin-top: 6px; font-weight: 700; }
 .note-inline { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 .class-card-visit {
   margin: 0 20px 20px; padding: 10px 16px; background: var(--orange-pale); border-radius: 8px;
