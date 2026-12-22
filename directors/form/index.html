@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2WZJBVCGQS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2WZJBVCGQS');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お申込みフォーム｜ディレクターズクラス｜S&amp;S声優コース</title>
+<meta name="description" content="S&amp;S声優コース ディレクターズクラスの受講・ご相談のお申込みフォームです。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../photos/logo_h60.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../form-parts/form.css">
+<style>
+:root { --accent: #B69A42; --accent-ink: #7F671F; --accent-pale: #F8F3E2; --accent-line: #DED1A4; } /* クラスページと同じ色 */
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../" class="brand">
+      <img src="../photos/logo_h60.jpg" alt="S&amp;S声優" width="40" height="40">
+      <span class="brand-text">S&amp;S声優コース</span>
+    </a>
+    <a href="../" class="header-back">← クラスのページへ戻る</a>
+  </div>
+</header>
+
+<main class="form-page">
+  <div class="form-wrap">
+    <p class="section-eyebrow">ENTRY FORM</p>
+    <h1 class="section-title">ディレクターズクラス<br>お申込みフォーム</h1>
+    <p class="form-lead">受講・ご相談のお申込みはこちらから。<span class="req-mark">必須</span>の項目は必ずご入力ください。</p>
+
+    <!-- ===== 入力画面 ===== -->
+    <form id="entry-form" class="entry-form" novalidate>
+      <!-- 迷惑投稿よけ（人には見えない欄） -->
+      <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset class="f-block">
+        <legend class="f-block-title">お申込み内容</legend>
+
+        <div class="f-row" data-field="purpose">
+          <p class="f-label">お申込み内容<span class="req-mark">必須</span></p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="purpose" value="受講" required><span>受講</span></label>
+            <label class="choice"><input type="radio" name="purpose" value="相談"><span>相談</span></label>
+          </div>
+          <p class="f-help klass-help">見学・体験は受け付けておりません。受講条件は<a href="../#detail" target="_blank" rel="noopener">クラス詳細</a>をご覧ください。</p>
+        </div>
+
+        <!-- 受講の方：お手続き希望日 -->
+        <div class="f-row cond" data-show="join" data-field="proc1" hidden>
+          <p class="f-label">お手続きのご希望日時<span class="req-mark">必須</span></p>
+          <p class="f-help">対面・Zoomのどちらでも可能です。所要時間は30〜45分ほどです。</p>
+          <div class="pair">
+            <span class="pair-label">第1希望</span>
+            <input type="date" name="proc_date1" class="in in-date" aria-label="第1希望の日付">
+            <input type="text" name="proc_time1" class="in in-time" placeholder="例：19時〜" aria-label="第1希望の時間">
+          </div>
+          <div class="pair">
+            <span class="pair-label">第2希望</span>
+            <input type="date" name="proc_date2" class="in in-date" aria-label="第2希望の日付">
+            <input type="text" name="proc_time2" class="in in-time" placeholder="例：午後ならいつでも" aria-label="第2希望の時間">
+          </div>
+          <p class="f-sublabel">お手続きの方法</p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="proc_method" value="対面"><span>対面</span></label>
+            <label class="choice"><input type="radio" name="proc_method" value="Zoom"><span>Zoom</span></label>
+            <label class="choice"><input type="radio" name="proc_method" value="どちらでもよい"><span>どちらでもよい</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="f-block">
+        <legend class="f-block-title">お客様の情報</legend>
+
+        <div class="f-row" data-field="email">
+          <label class="f-label" for="f-email">メールアドレス<span class="req-mark">必須</span></label>
+          <input id="f-email" type="email" name="email" class="in" autocomplete="email" inputmode="email" required>
+          <p class="f-help">受付のお知らせメールをこのアドレスにお送りします。</p>
+        </div>
+        <div class="f-row" data-field="email2">
+          <label class="f-label" for="f-email2">メールアドレス（確認用）<span class="req-mark">必須</span></label>
+          <input id="f-email2" type="email" name="email2" class="in" autocomplete="email" inputmode="email" required>
+        </div>
+
+        <div class="f-row" data-field="name">
+          <label class="f-label" for="f-name">お名前<span class="req-mark">必須</span></label>
+          <input id="f-name" type="text" name="name" class="in" autocomplete="name" placeholder="例：山田 花子" required>
+        </div>
+        <div class="f-row" data-field="kana">
+          <label class="f-label" for="f-kana">フリガナ<span class="req-mark">必須</span></label>
+          <input id="f-kana" type="text" name="kana" class="in" placeholder="例：ヤマダ ハナコ" required>
+        </div>
+
+        <div class="f-row" data-field="gender">
+          <p class="f-label">性別<span class="req-mark">必須</span></p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="gender" value="男" required><span>男</span></label>
+            <label class="choice"><input type="radio" name="gender" value="女"><span>女</span></label>
+            <label class="choice"><input type="radio" name="gender" value="その他"><span>その他</span></label>
+          </div>
+        </div>
+
+        <div class="f-row f-row-split">
+          <div data-field="birthday">
+            <label class="f-label" for="f-birthday">生年月日<span class="req-mark">必須</span></label>
+            <input id="f-birthday" type="date" name="birthday" class="in in-date" min="1930-01-01" required>
+          </div>
+          <div data-field="age">
+            <label class="f-label" for="f-age">年齢<span class="req-mark">必須</span></label>
+            <div class="in-suffix"><input id="f-age" type="number" name="age" class="in in-age" min="1" max="120" inputmode="numeric" required><span>歳</span></div>
+          </div>
+        </div>
+
+        <div class="f-row f-row-split">
+          <div data-field="pref">
+            <label class="f-label" for="f-pref">お住まい（都道府県）<span class="req-mark">必須</span></label>
+            <select id="f-pref" name="pref" class="in" required><option value="">選んでください</option></select>
+          </div>
+          <div data-field="city">
+            <label class="f-label" for="f-city">市区町村<span class="req-mark">必須</span></label>
+            <input id="f-city" type="text" name="city" class="in" placeholder="例：港区" required>
+          </div>
+        </div>
+
+        <div class="f-row" data-field="tel">
+          <label class="f-label" for="f-tel">ご連絡先電話番号<span class="req-mark">必須</span></label>
+          <input id="f-tel" type="tel" name="tel" class="in" autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678" required>
+        </div>
+      </fieldset>
+
+      <fieldset class="f-block">
+        <legend class="f-block-title">経験について</legend>
+
+        <div class="f-row" data-field="experience">
+          <p class="f-label">経験の有無<span class="req-mark">必須</span></p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="experience" value="有" required><span>有</span></label>
+            <label class="choice"><input type="radio" name="experience" value="無"><span>無</span></label>
+          </div>
+        </div>
+
+        <div class="f-row" data-field="career">
+          <label class="f-label" for="f-career">経歴・最終学歴<span class="req-mark">必須</span></label>
+          <p class="f-help">経験者の方は経歴をご入力ください（役者歴◯年、声優歴◯年、所属事務所または養成所、専門学校等）。<br>未経験の方は最終学歴をご記入ください。</p>
+          <textarea id="f-career" name="career" class="in" rows="4" required></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="f-block">
+        <legend class="f-block-title">その他</legend>
+
+        <div class="f-row" data-field="source">
+          <p class="f-label">当スタジオを何で知りましたか？<span class="req-mark">必須</span><span class="f-note">（複数回答可）</span></p>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="source" value="Google検索"><span>Google検索</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="Yahoo!検索"><span>Yahoo!検索</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="アメブロ"><span>アメブロ</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="X"><span>X</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="Instagram"><span>Instagram</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="YouTube"><span>YouTube</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="公式LINE"><span>公式LINE</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="知人の紹介"><span>知人の紹介</span></label>
+            <label class="choice"><input type="checkbox" name="source" value="その他" id="src-other"><span>その他</span></label>
+          </div>
+          <input type="text" name="source_other" class="in in-other" placeholder="「その他」の方はご記入ください" aria-label="その他の内容" hidden>
+        </div>
+
+        <div class="f-row" data-field="mailmag">
+          <p class="f-label">メールマガジンのご登録<span class="req-mark">必須</span></p>
+          <p class="f-help">声優や声優志望の方向けのお役立ち情報やコラムなどをお届けするメールマガジンをご登録されますか？</p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="mailmag" value="登録する" required><span>登録する</span></label>
+            <label class="choice"><input type="radio" name="mailmag" value="登録しない"><span>登録しない</span></label>
+            <label class="choice"><input type="radio" name="mailmag" value="既に登録済み"><span>既に登録済み</span></label>
+          </div>
+        </div>
+
+        <div class="f-row" data-field="message">
+          <label class="f-label" for="f-message">ご質問・ご相談など<span class="opt-mark">任意</span></label>
+          <textarea id="f-message" name="message" class="in" rows="4"></textarea>
+        </div>
+      </fieldset>
+
+      <p class="privacy">ご入力いただいた個人情報は、お申込みへの対応とご連絡のためにのみ使用します。</p>
+      <p class="form-error" id="form-error" role="alert" hidden>入力されていない項目があります。赤く表示された項目をご確認ください。</p>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">入力内容を確認する<span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <!-- ===== 確認画面 ===== -->
+    <section id="confirm" class="confirm" hidden>
+      <h2 class="confirm-title">入力内容の確認</h2>
+      <p class="form-lead">以下の内容でよろしければ「送信する」を押してください。</p>
+      <dl id="confirm-list" class="confirm-list"></dl>
+      <p class="form-error" id="send-error" role="alert" hidden>送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。</p>
+      <div class="form-actions two">
+        <button type="button" id="back-btn" class="btn btn-outline btn-lg">修正する</button>
+        <button type="button" id="send-btn" class="btn btn-primary btn-lg">送信する<span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- ===== 完了画面 ===== -->
+    <section id="done" class="done" hidden>
+      <h2 class="confirm-title">お申込みを受け付けました</h2>
+      <p>お申込みありがとうございます。ご入力いただいたメールアドレスに、受付のお知らせをお送りしました。<br>担当者より改めてご連絡いたします。</p>
+      <p class="f-help">お知らせメールが届かない場合は、迷惑メールフォルダもご確認ください。</p>
+      <div class="form-actions">
+        <a href="../" class="btn btn-outline btn-lg">クラスのページへ戻る</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer form-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../photos/logo_h60.jpg" alt="" width="48" height="48">
+      <p class="footer-name">S&amp;S Entertainment Studio 声優コース</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="../">ディレクターズクラスのページ<span aria-hidden="true"> →</span></a></li>
+      <li><a href="https://lin.ee/HNgHrs9" target="_blank" rel="noopener">公式LINE<span aria-hidden="true"> →</span></a></li>
+      <li><a href="https://ssstudioseiyuu-collab.github.io/seiyuu-course/">声優コース全体のページ<span aria-hidden="true"> →</span></a></li>
+    </ul>
+    <p class="copyright">© S&amp;S Entertainment Studio</p>
+  </div>
+</footer>
+
+<script>
+// このフォームの設定（日程は、クラスのページのここから読み込む）
+window.FORM_CONFIG = {
+  "id": "directors",
+  "classes": [
+    {
+      "name": "ディレクターズクラス"
+    }
+  ]
+};
+</script>
+<script src="../../form-parts/form.js"></script>
+</body>
+</html>
