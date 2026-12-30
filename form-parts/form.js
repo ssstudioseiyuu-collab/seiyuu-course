@@ -240,6 +240,8 @@ const SEND_URL = 'https://script.google.com/macros/s/AKfycbwebgVynklOoAhFSOsNMU5
       ['当スタジオを知ったきっかけ', source],
       ['メールマガジン', val('mailmag')],
       ['ご質問・ご相談など', val('message')],
+      // フォーム独自の項目（FORM_CONFIG の extra：[項目名, 入力欄の name]。なければ何も足さない）
+      ...(CONFIG.extra || []).map(([label, name]) => [label, val(name)]),
     ];
   }
 
@@ -287,8 +289,12 @@ const SEND_URL = 'https://script.google.com/macros/s/AKfycbwebgVynklOoAhFSOsNMU5
       data.forEach(([k, v]) => body.append(k, v));
       body.append('formId', CONFIG.id); // どのクラスのフォームか
       body.append('website', form.elements.website.value); // 迷惑投稿よけ
-      if (SEND_URL) {
-        await fetch(SEND_URL, { method: 'POST', mode: 'no-cors', body });
+      // FORM_CONFIG に sendUrl があるフォームは、そこへ送る（空のままなら送信エラーにして、申込みが消えるのを防ぐ）
+      const ownUrl = 'sendUrl' in CONFIG;
+      const url = ownUrl ? CONFIG.sendUrl : SEND_URL;
+      if (ownUrl && !url) throw new Error('sendUrl が未設定です');
+      if (url) {
+        await fetch(url, { method: 'POST', mode: 'no-cors', body });
       } else {
         console.warn('SEND_URL が未設定のため、送信はしていません（確認用）。', Object.fromEntries(body));
       }
