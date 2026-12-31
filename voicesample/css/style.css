@@ -97,9 +97,9 @@ h1 { margin-top: 6px; font-weight: 700; font-size: 29px; line-height: 1.4; lette
 .hero-info strong { font-size: 20px; color: var(--coral-deep); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
 .chips li { padding: 3px 12px; border: 1px solid var(--coral); border-radius: 999px; background: var(--card); font-size: 14px; line-height: 1.7; }
-.hero-photo { position: relative; margin: 0 12px 12px 0; }
-.hero-photo::before { content: ""; position: absolute; inset: 12px -12px -12px 12px; border-radius: 10px; background: #F8D9D6; }
-.hero-photo > * { aspect-ratio: 16 / 9; }
+.hero-photo { position: relative; width: 100%; max-width: 640px; margin: 0 auto 12px; }
+.hero-photo::before { content: ""; position: absolute; inset: 12px -8px -10px 8px; border-radius: 10px; background: #F8D9D6; }
+.hero-photo > * { height: auto; aspect-ratio: 1 / 1; }
 
 /* ---------- 02 こんな方へ ---------- */
 .foryou-card { padding: 12px 20px 20px; }
@@ -205,14 +205,14 @@ h1 { margin-top: 6px; font-weight: 700; font-size: 29px; line-height: 1.4; lette
   h2 { font-size: 30px; }
   .btn { width: 360px; }
 
-  .hero-inner { grid-template-columns: 55fr 45fr; gap: 40px; align-items: center; padding-top: 28px; padding-bottom: 64px; }
+  .hero-inner { padding-top: 28px; padding-bottom: 64px; }
   .hero-text .btn { margin-left: 0; }
   .hero-text .btn { max-width: 100%; }
   .hero-day { font-size: 34px; }
   h1 { font-size: clamp(34px, 4.4vw, 46px); }
   .hero-sub { font-size: 18px; }
   .hero-for { font-size: 17px; }
-  .hero-photo { margin: 0 18px 18px 0; }
+  .hero-photo { margin-bottom: 18px; }
   .hero-photo::before { inset: 18px -18px -18px 18px; }
 
   .foryou-card { padding: 24px 40px 32px; }
@@ -247,7 +247,11 @@ h1 { margin-top: 6px; font-weight: 700; font-size: 29px; line-height: 1.4; lette
   .footer-inner ul { justify-content: flex-end; }
 }
 
-/* ========== PC 1080px〜 ========== */
+/* ========== PC 960px〜／1080px〜 ========== */
+@media (min-width: 960px) {
+  .hero-inner { grid-template-columns: 47fr 53fr; gap: 36px; align-items: center; }
+  .hero-photo { max-width: none; margin: 0 0 18px; }
+}
 @media (min-width: 1080px) {
   .menu-btn { display: none; }
   .header-nav { display: flex; position: static; gap: 24px; padding: 0; border: 0; }
